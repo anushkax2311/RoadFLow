@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/roadflow}
+    username: ${DB_USER:roadflow}
+    password: ${DB_PASSWORD:roadflow}
+  flyway:
+    locations: classpath:db/migration
+server:
+  port: 8080
+roadflow:
+  jwt:
+    secret: ${JWT_SECRET:}   # empty = a random key on each start
+  ai:
+    gemini-key: ${GEMINI_API_KEY:}      # empty = AI buttons are hidden
+    model: ${GEMINI_MODEL:gemini-3.1-flash-lite}

@@ -1,0 +1,51 @@
+# Builds and checks the whole app on every push: tests, a real backend start and the frontend.
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: roadflow
+          POSTGRES_USER: roadflow
+          POSTGRES_PASSWORD: roadflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U roadflow -d roadflow"
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test and package the backend
+        run: mvn -B verify
+        working-directory: backend
+
+      - name: Start the backend and check it over HTTP
+        run: |
+          java -jar backend/target/roadflow-0.1.0.jar --spring.profiles.active=demo > backend.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/api/ping && break
+            sleep 2
+          done
+          node scripts/check.mjs
+
+      - name: Show the backend log if something failed
+        if: failure()
+        run: cat backend.log || true
+
+      - name: Build the frontend
+        run: npm ci && npm run build
+        working-directory: frontend

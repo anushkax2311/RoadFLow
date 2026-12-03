@@ -1,0 +1,16 @@
+package,layer,month,planned_km
+PKG-1,Embankment,2026-10,2.0
+PKG-1,Embankment,2026-11,2.0
+PKG-1,Embankment,2026-12,2.0
+PKG-1,Subgrade,2026-10,1.5
+PKG-1,Subgrade,2026-11,2.0
+PKG-1,Subgrade,2026-12,2.0
+PKG-1,GSB,2026-10,0.5
+PKG-1,GSB,2026-11,1.5
+PKG-1,GSB,2026-12,2.0
+PKG-1,WMM,2026-11,0.5
+PKG-1,WMM,2026-12,1.5
+PKG-1,DBM,2026-12,0.5
+PKG-1,BC,2027-01,0.5
+PKG-2,Embankment,2026-11,1.0
+PKG-2,Embankment,2026-12,1.5
